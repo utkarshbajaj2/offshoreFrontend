@@ -1,0 +1,67 @@
+<div class="login-wrapper">
+  <div class="login-container">
+  <h1 style="
+  font-size: 4rem;
+  font-weight: 900;
+  color: #cbc6e7; 
+  text-align: center;
+  letter-spacing: 6px;
+  margin-bottom: 15px;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  text-shadow:
+    0 0 10px #b8a9ff,
+    0 0 20px #9c8aff,
+    0 0 30px #7c6fbd,
+    0 0 40px #5f56a6,
+    0 0 60px #453e7d;
+  ">
+  OffshoreOps
+</h1>
+
+    <div class="login-box">
+      <h2>Login</h2>
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <div class="input-group">
+          <input
+            type="text"
+            [(ngModel)]="loginObj.emp_id"
+            name="emp_id"
+            placeholder=" "
+            required
+          />
+          <label>Employee ID</label>
+        </div>
+        <div class="input-group">
+          <input
+            type="password"
+            [(ngModel)]="loginObj.password"
+            (input)="validatePassword()"
+            name="password"
+            placeholder=" "
+            required
+          />
+          <label>Password</label>
+        </div>
+
+        <div *ngIf="passwordError" class="error-message">{{ passwordError }}</div>
+
+       <button 
+  type="button" 
+  [disabled]="passwordError || !loginObj.password" 
+  class="btn" 
+  style="width: 100%; max-width: 300px; margin: 0 auto; display: block;"
+  (click)="onLogin()"
+>
+  Login
+</button>
+
+
+      </form>
+      <p style="margin-top: 15px; font-size: 0.9rem; color: #d1d5db; text-align: center;">
+ As this is demo webapp , Use <strong>Admin</strong> or <strong>1-5</strong> as Employee ID and <strong>Pass@123</strong> as Password.
+</p>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,233 @@
+/* Import Inter font globally */
+body {
+  font-family: 'Inter', sans-serif;
+  background: black;
+  margin: 0;
+  padding: 0;
+}
+
+/* Layout Container */
+.layout-container {
+  background-color: #fff;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Header */
+.dashboard-header h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #4a148c;
+  text-align: center;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 1px 1px 3px rgba(74, 20, 140, 0.3);
+  position: relative;
+}
+
+/* Info Button */
+.info-btn {
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%);
+  background: #4a148c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(74, 20, 140, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+.info-btn:hover {
+  background-color: #6a27c6;
+}
+
+/* Info Popup */
+.info-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  transform: translate(-50%, -50%);
+  z-index: 1100;
+}
+
+.info-popup-content p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.info-popup .close-btn {
+  background-color: #4a148c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.info-popup .close-btn:hover {
+  background-color: #6a27c6;
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+  color: #555;
+}
+
+th {
+  background-color: #f3e5f5;
+  font-weight: 700;
+  color: #4a148c;
+  text-transform: uppercase;
+}
+
+tbody tr:hover {
+  background-color: #f9f1fc;
+  cursor: pointer;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf7fd;
+}
+
+/* Action Buttons */
+button.me-1 {
+  margin-right: 10px;
+}
+
+button {
+  background-color: #6a27c6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover:enabled {
+  background-color: #4a148c;
+  transform: scale(1.05);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:disabled:hover {
+  background-color: #ccc;
+}
+
+/* Requested ODC status colors */
+.pending {
+  color: #d32f2f; /* red */
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.granted {
+  color: #388e3c; /* green */
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Logout Container */
+.logout-container button {
+  background-color: #4a148c;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.logout-container button:hover {
+  background-color: #6a27c6;
+}
+
+/* Popup Message Styling */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 25px;
+  transform: translate(-50%, -50%);
+  z-index: 1200;
+}
+
+.popup-content p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.popup-content .close-btn {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.popup-content .close-btn:hover {
+  background-color: #9a0007;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .layout-container {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+  }
+
+  .info-btn {
+    right: -40px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}

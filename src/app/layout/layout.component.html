@@ -1,0 +1,70 @@
+<!-- Add Google Fonts in your <head> -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<div class="layout-container">
+  <!-- Dashboard Header with Info Button -->
+  <div class="dashboard-header" style="position: relative;">
+    <h2>ADMIN Dashboard</h2>
+
+    <!-- Info Button -->
+    <button class="info-btn" (click)="showInfo = true" aria-label="About this dashboard">
+      ℹ️
+    </button>
+
+    <!-- Info Popup -->
+    <div class="info-popup" *ngIf="showInfo">
+      <div class="info-popup-content">
+        <p>
+          This dashboard allows admins to manage employees’ ODC assignments, view requests, and update roles easily.
+        </p>
+        <button class="close-btn" (click)="showInfo = false">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Assigned ODC</th>
+        <th>Role</th>
+        <th>Requested ODC</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{employee.emp_id}}</td>
+        <td>{{employee.name}}</td>
+        <td>{{employee.odc}}</td>
+        <td>{{employee.role}}</td>
+        <td [ngClass]="{
+          'pending': employee.request?.toLowerCase() === 'pending',
+          'granted': employee.request?.toLowerCase() === 'granted'
+          }">
+          {{ employee.request }}
+        </td>
+        <td class="actions">
+          <button class="me-1" (click)="deleteEmployee(employee)">Delete</button>
+          <button (click)="onUpdate(employee)" [disabled]="isDisabled(employee)">Update</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Logout Button -->
+  <div class="logout-container" style="margin-top: 30px; text-align: center;">
+    <button (click)="onLogOut()">Log out</button>
+  </div>
+
+  <!-- Popup Message -->
+  <div *ngIf="message" class="popup">
+    <div class="popup-content">
+      <p><strong>Message :</strong> {{message}}</p>
+      <p><strong>Employee ID :</strong> {{emp_details}}</p>
+      <button (click)="message = null" class="close-btn">Close</button>
+    </div>
+  </div>
+</div>
